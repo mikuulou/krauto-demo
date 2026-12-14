@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KR AUTO — автопідбір і діагностика в Полтаві (демо)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;1,800&display=swap">
+<style>
+:root{--bg:#000;--card:#10141c;--line:#1f2736;--blue:#1e9bff;--text:#eef3fa;--mute:#98a5b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:16px/1.55 "Exo 2",system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.demo{background:var(--blue);color:#03111f;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+header{position:sticky;top:0;z-index:5;background:rgba(7,9,13,.94);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-style:italic;font-size:20px;margin-right:auto}
+.logo img{width:46px;height:46px;border-radius:50%}
+.logo em,h1 em,h2 em{color:var(--blue)}
+nav{display:flex;gap:22px;color:var(--mute);font-size:15px}
+.btn{display:inline-block;background:var(--blue);color:#03111f;font:600 15px "Exo 2",system-ui,"Segoe UI",sans-serif;padding:12px 22px;border-radius:8px;border:0;cursor:pointer}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(90deg,#000 25%,rgba(0,0,0,.6) 50%,transparent 75%),url("img/hero.jpg") center/cover,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20300%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231e9bff%22%20stop-opacity%3D%22.45%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231e9bff%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%0A%3Cellipse%20cx%3D%22300%22%20cy%3D%22240%22%20rx%3D%22300%22%20ry%3D%2255%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Cg%20stroke%3D%22%238fcbff%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M130%20130C175%2070%20205%2055%20300%2055s125%2015%20170%2075%22/%3E%3Cpath%20d%3D%22M150%20128C220%20112%20380%20112%20450%20128%22/%3E%3Cpath%20d%3D%22M130%20130C85%20140%2060%20165%2058%20200v30M470%20130c45%2010%2070%2035%2072%2070v30%22/%3E%3Cpath%20d%3D%22M130%20130l-35-8-12%2014%2040%206M470%20130l35-8%2012%2014-40%206%22/%3E%3Cpath%20d%3D%22M58%20230c60%2018%20424%2018%20484%200M200%20205h200l-22%2028H222z%22/%3E%3C/g%3E%0A%3Cg%20stroke%3D%22%231e9bff%22%20stroke-width%3D%2212%22%20opacity%3D%22.35%22%3E%3Cpath%20d%3D%22M85%20172l95%2016M515%20172l-95%2016%22/%3E%3C/g%3E%0A%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%3E%3Cpath%20d%3D%22M85%20172l95%2016-45%206M515%20172l-95%2016%2045%206%22/%3E%3C/g%3E%3C/svg%3E") right 4% center/48% no-repeat #000}
+.hero .wrap{min-height:540px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:64px;padding-bottom:64px}
+.hero h1{max-width:620px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-style:italic;text-transform:uppercase}
+.hero p{color:var(--mute);font-size:18px;margin:20px 0 28px;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:68px 0}
+h2{font-size:clamp(26px,3.6vw,36px);font-style:italic;text-transform:uppercase;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card,.car,form{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.card{padding:24px;display:flex;flex-direction:column}
+h3{font-size:19px;line-height:1.3}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 14px}
+ul{list-style:none;font-size:15px;margin-bottom:20px}
+li{padding:3px 0 3px 22px;position:relative}
+li:before{content:"✓";color:var(--blue);position:absolute;left:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
+.row b{color:var(--blue);font-size:19px}
+.row a{border:1px solid var(--blue);border-radius:8px;padding:8px 14px;font-size:14px}
+.car{overflow:hidden;display:flex;flex-direction:column}
+.photo{aspect-ratio:4/3;position:relative;display:grid;place-items:center;background:linear-gradient(135deg,#131a26,#0b1018);color:var(--mute)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.body{padding:20px;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags i{font-style:normal;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:3px 10px}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{padding:24px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+input,select{font:16px "Exo 2",system-ui,sans-serif;background:var(--bg);color:var(--text);border:1px solid #35425a;border-radius:8px;padding:12px;width:100%}
+#result{display:none;border:1px dashed var(--blue);border-radius:8px;padding:14px;white-space:pre-line;font-size:15px}
+.contacts a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:600}
+.contacts small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:28px 0}
+@media(max-width:860px){
+ nav{display:none}
+ .two{grid-template-columns:1fr}
+ .hero{background:linear-gradient(180deg,#000 45%,rgba(0,0,0,.35) 75%,transparent),url("img/hero.jpg") 75% bottom/auto 55% no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20300%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231e9bff%22%20stop-opacity%3D%22.45%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231e9bff%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%0A%3Cellipse%20cx%3D%22300%22%20cy%3D%22240%22%20rx%3D%22300%22%20ry%3D%2255%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Cg%20stroke%3D%22%238fcbff%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%3E%3Cpath%20d%3D%22M130%20130C175%2070%20205%2055%20300%2055s125%2015%20170%2075%22/%3E%3Cpath%20d%3D%22M150%20128C220%20112%20380%20112%20450%20128%22/%3E%3Cpath%20d%3D%22M130%20130C85%20140%2060%20165%2058%20200v30M470%20130c45%2010%2070%2035%2072%2070v30%22/%3E%3Cpath%20d%3D%22M130%20130l-35-8-12%2014%2040%206M470%20130l35-8%2012%2014-40%206%22/%3E%3Cpath%20d%3D%22M58%20230c60%2018%20424%2018%20484%200M200%20205h200l-22%2028H222z%22/%3E%3C/g%3E%0A%3Cg%20stroke%3D%22%231e9bff%22%20stroke-width%3D%2212%22%20opacity%3D%22.35%22%3E%3Cpath%20d%3D%22M85%20172l95%2016M515%20172l-95%2016%22/%3E%3C/g%3E%0A%3Cg%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%3E%3Cpath%20d%3D%22M85%20172l95%2016-45%206M515%20172l-95%2016%2045%206%22/%3E%3C/g%3E%3C/svg%3E") center bottom 20px/94% no-repeat #000}
+ .hero .wrap{justify-content:flex-start;min-height:640px;padding-top:40px}
+ .grid{grid-template-columns:1fr}
+ header .btn{padding:9px 14px}
+}
+.srv{display:grid;grid-template-columns:1.1fr 1.6fr 150px auto;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.srv .sub{margin:4px 0 0}
+.srv .what{font-size:15px;color:#c4cede;max-width:60ch}
+.srv b{color:var(--blue);font-size:19px}
+.srv a{border:1px solid var(--blue);border-radius:6px;padding:8px 14px;font-size:14px}
+@media(max-width:860px){
+ .srv{grid-template-columns:1fr auto;gap:12px}
+ .srv>div,.srv .what{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .hero{position:relative}
+ .hero::after{content:"";position:absolute;inset:0;background:#000;pointer-events:none;animation:reveal 1.4s ease-out forwards}
+ .hero .wrap{position:relative;z-index:1}
+ .hero .wrap>*{animation:rise .7s ease-out both}
+ .hero .wrap>p{animation-delay:.15s}
+ .hero .wrap>.actions{animation-delay:.3s}
+ .btn,.row a,.srv a,nav a,.srv{transition:background-color .2s,color .2s,filter .2s,transform .2s}
+}
+@keyframes reveal{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(hover:hover){
+ .btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+ .row a:hover,.srv a:hover{background:var(--blue);color:#000}
+ nav a:hover{color:var(--text)}
+ .srv:hover{background-color:#0a0d13}
+}
+</style>
+</head>
+<body>
+<div class="demo">Демо-версія сайту для KR AUTO — не є офіційним сайтом</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="data:image/jpeg;base64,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" alt="Логотип KR AUTO"><span>KR <em>AUTO</em></span></a>
+<nav><a href="#services">Послуги</a><a href="#cars">Авто в продажу</a><a href="#request">Контакти</a></nav>
+<a class="btn" href="tel:+380957577218">Подзвонити</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Твій автомобіль&nbsp;— <em>наша турбота!</em></h1>
+<p>Підбір, діагностика, підготовка та продаж авто. Полтава та вся область, пошук — по всій Україні.</p>
+<div class="actions"><a class="btn" href="#request">Безкоштовна консультація</a><a class="btn ghost" href="#cars">Авто в продажу</a></div>
+</div>
+
+</div></div>
+
+<section id="services"><div class="wrap"><h2>Наші послуги</h2><div class="list"><article class="srv"><div><h3>Автопідбір</h3><p class="sub">Знайдемо авто, яке підходить саме вам</p></div><p class="what">Пошук по всій Україні, перевірка історії: сервіси, VIN, пробіг, оцінка технічного стану, перевірка на ДТП та «скручений» пробіг, консультація та супровід на всіх етапах.</p><b>від 1 500 грн</b><a href="#request" data-pick="Автопідбір">Замовити</a></article><article class="srv"><div><h3>Виїзна діагностика</h3><p class="sub">Повна перевірка авто перед покупкою</p></div><p class="what">Кузов: ЛФП, зазори, ДТП, двигун і коробка, ходова частина, електрика та помилки, комп’ютерна діагностика.</p><b>від 500 грн</b><a href="#request" data-pick="Виїзна діагностика">Замовити</a></article><article class="srv"><div><h3>Підготовка до продажу</h3><p class="sub">Зробимо авто привабливим для покупців</p></div><p class="what">Мийка зовні та всередині, хімчистка салону, полірування кузова, відновлення фар, усунення дрібних дефектів.</p><b>від 2 000 грн</b><a href="#request" data-pick="Підготовка до продажу">Замовити</a></article><article class="srv"><div><h3>Фото та оголошення</h3><p class="sub">Якісна презентація — швидший продаж</p></div><p class="what">Професійна фотозйомка, опис та текст оголошення, розміщення на OLX, AUTO.RIA тощо, відповіді на дзвінки та повідомлення.</p><b>від 500 грн</b><a href="#request" data-pick="Фото та оголошення">Замовити</a></article><article class="srv"><div><h3>Повний підбір «під ключ»</h3><p class="sub">Від пошуку до передачі авто у ваші руки</p></div><p class="what">Пошук найкращих варіантів, перевірка документів і VIN, діагностика та торг, допомога в оформленні, передача авто з повним звітом.</p><b>від 5 000 грн</b><a href="#request" data-pick="Повний підбір «під ключ»">Замовити</a></article><article class="srv"><div><h3>Супровід продажу</h3><p class="sub">Ви довіряєте — ми продаємо</p></div><p class="what">Розміщення оголошень, спілкування з покупцями, переговори, організація показу, допомога в оформленні угоди.</p><b>фіксована плата / %</b><a href="#request" data-pick="Супровід продажу">Замовити</a></article></div></div></section>
+
+<section id="cars"><div class="wrap"><h2>Авто в продажу</h2><div class="grid"><article class="car"><div class="photo"><span>Фото скоро</span><img src="img/ml350.jpg" alt="Mercedes-Benz ML 350 2008" onerror="this.remove()"></div><div class="body"><h3>Mercedes-Benz ML 350</h3><p class="sub">2008 рік, Полтава</p><div class="tags"><i>4MATIC</i><i>Максимальна комплектація</i><i>Торг</i></div><div class="row"><b>$12 700</b><a href="#request" data-pick="Авто: Mercedes-Benz ML 350 2008">Дізнатися</a></div></div></article><article class="car"><div class="photo"><span>Фото скоро</span><img src="img/x1.jpg" alt="BMW X1 2013" onerror="this.remove()"></div><div class="body"><h3>BMW X1</h3><p class="sub">2013 рік, Полтава</p><div class="tags"><i>Пробіг 148 тис. км</i></div><div class="row"><b>$13 500</b><a href="#request" data-pick="Авто: BMW X1 2013">Дізнатися</a></div></div></article><article class="car"><div class="photo"><span>Фото скоро</span><img src="img/sportage.jpg" alt="Kia Sportage 2008" onerror="this.remove()"></div><div class="body"><h3>Kia Sportage</h3><p class="sub">2008 рік, Полтава</p><div class="tags"><i>2.0</i><i>4WD</i></div><div class="row"><b>$7 850</b><a href="#request" data-pick="Авто: Kia Sportage 2008">Дізнатися</a></div></div></article></div>
+<p class="note">Наявність та актуальну ціну уточнюйте телефоном.</p></div></section>
+
+<section id="request"><div class="wrap two">
+<div>
+<h2>Зв’яжіться з нами</h2>
+<div class="contacts">
+<a href="tel:+380957577218"><small>Телефон, Ілля</small>095 757 72 18</a>
+<a href="https://t.me/kr_auto" target="_blank" rel="noopener"><small>Telegram</small>t.me/kr_auto</a>
+<a href="https://www.instagram.com/kr_auto.plt/" target="_blank" rel="noopener"><small>Instagram, автоогляди</small>@kr_auto.plt</a>
+</div>
+</div>
+<form id="form">
+<h3>Залишити заявку</h3>
+<label>Ваше ім’я<input id="name" required autocomplete="given-name"></label>
+<label>Що вас цікавить<select id="topic"><option>Автопідбір</option><option>Виїзна діагностика</option><option>Підготовка до продажу</option><option>Фото та оголошення</option><option>Повний підбір «під ключ»</option><option>Супровід продажу</option><option>Авто: Mercedes-Benz ML 350 2008</option><option>Авто: BMW X1 2013</option><option>Авто: Kia Sportage 2008</option></select></label>
+<button class="btn">Сформувати повідомлення</button>
+<div id="result" aria-live="polite"></div>
+<button type="button" class="btn ghost" id="send" hidden>Скопіювати та відкрити Telegram</button>
+<p class="note">Сайт не зберігає і не передає ваші дані: ви самі надсилаєте повідомлення.</p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 KR AUTO, Полтава. Демо-версія</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('topic').value=a.dataset.pick;reset()}));
+function reset(){$('result').style.display='none';$('send').hidden=true}
+$('form').addEventListener('input',reset);
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('result').textContent=`Вітаю! Мене звати ${$('name').value.trim()}. Цікавить: ${$('topic').value}.`;
+  $('result').style.display='block';$('send').hidden=false;
+});
+$('send').addEventListener('click',()=>{
+  if(navigator.clipboard) navigator.clipboard.writeText($('result').textContent).catch(()=>{});
+  window.open('https://t.me/kr_auto','_blank','noopener');
+});
+</script>
+</body>
+</html>
