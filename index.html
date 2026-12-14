@@ -122,7 +122,6 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <h2>Зв’яжіться з нами</h2>
 <div class="contacts">
 <a href="tel:+380957577218"><small>Телефон, Ілля</small>095 757 72 18</a>
-<a href="https://t.me/kr_auto" target="_blank" rel="noopener"><small>Telegram</small>t.me/kr_auto</a>
 <a href="https://www.instagram.com/kr_auto.plt/" target="_blank" rel="noopener"><small>Instagram, автоогляди</small>@kr_auto.plt</a>
 </div>
 </div>
@@ -132,8 +131,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <label>Що вас цікавить<select id="topic"><option>Автопідбір</option><option>Виїзна діагностика</option><option>Підготовка до продажу</option><option>Фото та оголошення</option><option>Повний підбір «під ключ»</option><option>Супровід продажу</option><option>Авто: Mercedes-Benz ML 350 2008</option><option>Авто: BMW X1 2013</option><option>Авто: Kia Sportage 2008</option></select></label>
 <button class="btn">Сформувати повідомлення</button>
 <div id="result" aria-live="polite"></div>
-<button type="button" class="btn ghost" id="send" hidden>Скопіювати та відкрити Telegram</button>
-<p class="note">Сайт не зберігає і не передає ваші дані: ви самі надсилаєте повідомлення.</p>
+<button type="button" class="btn ghost" id="send" hidden>Скопіювати та відкрити Instagram</button>
+<p class="note">Сайт не зберігає і не передає ваші дані: ви самі вставляєте та надсилаєте повідомлення в Direct.</p>
 </form>
 </div></section>
 </main>
@@ -152,7 +151,7 @@ $('form').addEventListener('submit',e=>{
 });
 $('send').addEventListener('click',()=>{
   if(navigator.clipboard) navigator.clipboard.writeText($('result').textContent).catch(()=>{});
-  window.open('https://t.me/kr_auto','_blank','noopener');
+  window.open('https://ig.me/m/kr_auto.plt','_blank','noopener');
 });
 </script>
 </body>
